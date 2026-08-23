@@ -1,0 +1,11 @@
+# your own notes, chats and API keys — never publish this
+catdata.json
+
+__pycache__/
+*.pyc
+build/
+*.spec
+dist/shots/
+dist/*.mp4
+cat-design-prompt.md
+redesign-prompt.md
