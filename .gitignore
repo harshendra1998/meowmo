@@ -9,3 +9,4 @@ dist/shots/
 dist/*.mp4
 cat-design-prompt.md
 redesign-prompt.md
+dist/
