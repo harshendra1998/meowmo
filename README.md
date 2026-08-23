@@ -9,7 +9,7 @@
 
 Windows · one Python file · no cloud, no account · free to run
 
-[![Download Meowmo.exe](https://img.shields.io/badge/Download-Meowmo.exe-E08A2E?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/harshendra1998/meowmo/raw/main/dist/Meowmo.exe)
+[![Download Meowmo.exe](https://img.shields.io/badge/Download-Meowmo.exe-E08A2E?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/harshendra1998/meowmo/releases/latest/download/Meowmo.exe)
 
 </td>
 </tr>
@@ -38,9 +38,9 @@ and a schedule that makes the cat meow five minutes before a meeting.
 
 ### The easy way
 
-[![Download Meowmo.exe](https://img.shields.io/badge/Download-Meowmo.exe-E08A2E?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/harshendra1998/meowmo/raw/main/dist/Meowmo.exe)
+[![Download Meowmo.exe](https://img.shields.io/badge/Download-Meowmo.exe-E08A2E?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/harshendra1998/meowmo/releases/latest/download/Meowmo.exe)
 
-1. Download **[`Meowmo.exe`](https://github.com/harshendra1998/meowmo/raw/main/dist/Meowmo.exe)** — 20 MB, nothing else needed.
+1. Download **[`Meowmo.exe`](https://github.com/harshendra1998/meowmo/releases/latest/download/Meowmo.exe)** — 20 MB, nothing else needed.
 2. Double-click it. That's it: no Python, no installer, no admin rights.
 3. The first launch asks whether it should start with Windows. You can change that any time in
    **⚙ → START WITH WINDOWS**.
@@ -104,6 +104,9 @@ python -m PyInstaller --noconfirm --onefile --noconsole --icon cat.ico --name Me
 ```
 
 The result lands in `dist/Meowmo.exe`. Quit any running copy first — Windows locks the file.
+
+Pushing a `v*` tag builds it on a Windows runner and publishes a release automatically —
+see [`.github/workflows/release.yml`](.github/workflows/release.yml).
 
 ## Repo layout
 

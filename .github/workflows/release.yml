@@ -1,0 +1,52 @@
+name: Build and release Meowmo
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:          # or run it by hand from the Actions tab
+
+permissions:
+  contents: write             # needed to create the release
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install build deps
+        run: pip install pyinstaller anthropic
+
+      - name: Run the app's own checks
+        run: python cat.py --selftest
+
+      - name: Build the exe
+        run: >
+          python -m PyInstaller --noconfirm --onefile --noconsole
+          --icon cat.ico --name Meowmo
+          --add-data "cat-meow.mp3;." --hidden-import anthropic cat.py
+
+      - name: Smoke-test the exe
+        run: ./dist/Meowmo.exe --selftest
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Meowmo-exe
+          path: dist/Meowmo.exe
+
+      - name: Publish the release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/Meowmo.exe
+          generate_release_notes: true
+          body: |
+            **Download `Meowmo.exe` below and double-click it.** No Python, no installer,
+            no admin rights.
+
+            Windows may show "Windows protected your PC" because the exe is unsigned —
+            *More info → Run anyway*.
